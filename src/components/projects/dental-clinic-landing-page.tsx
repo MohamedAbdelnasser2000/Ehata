@@ -66,6 +66,7 @@ export function DentalClinicLandingPage({
         title: "من أول موعد، إلى آخر تفصيلة في خطة العلاج.",
         heroText:
           "إدارة مترابطة للعيادة تجمع ملف المريض، ومخطط الأسنان، وجدولة الفريق، والعلاج، والفوترة في مكان واحد.",
+        viewDemo: "جرّب الديمو",
         viewFeatures: "اكتشف مميزات النظام",
         viewPlans: "قارن الباقات",
         preview: "لقطة فعلية من لوحة الإدارة",
@@ -250,6 +251,7 @@ export function DentalClinicLandingPage({
         title: "From the first appointment to every treatment detail.",
         heroText:
           "Connect patient records, the odontogram, team scheduling, treatment, and billing in one clinic workspace.",
+        viewDemo: "Try the live demo",
         viewFeatures: "Explore the capabilities",
         viewPlans: "Compare plans",
         preview: "Captured administration dashboard",
@@ -458,6 +460,15 @@ export function DentalClinicLandingPage({
               {copy.heroText}
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href="https://dcms.runasp.net/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full bg-emerald-300 px-5 py-3 text-sm font-bold text-[#0a1033] transition-transform hover:-translate-y-0.5"
+              >
+                {copy.viewDemo}
+                <ArrowUpRight className="h-4 w-4" aria-hidden />
+              </a>
               <a
                 href="#modules"
                 className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-[#0a1033] transition-transform hover:-translate-y-0.5"
