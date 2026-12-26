@@ -13,6 +13,7 @@ import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { AuroraBackground } from "@/components/ui/aurora-background";
 import { BorderBeam } from "@/components/ui/border-beam";
 import { DentalClinicLandingPage } from "@/components/projects/dental-clinic-landing-page";
+import { HrSystemLandingPage } from "@/components/projects/hr-system-landing-page";
 
 const COPY = {
   en: {
@@ -103,6 +104,9 @@ export function ProjectDetailPage({
 }) {
   if (project.id === "dental-clinic") {
     return <DentalClinicLandingPage project={project} locale={locale} />;
+  }
+  if (project.id === "hr-system") {
+    return <HrSystemLandingPage project={project} locale={locale} />;
   }
 
   const copy = COPY[locale];

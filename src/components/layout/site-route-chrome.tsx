@@ -11,6 +11,8 @@ export function SiteRouteChrome({
   siteFooter,
   dentalClinicHeader,
   dentalClinicFooter,
+  hrSystemHeader,
+  hrSystemFooter,
 }: {
   children: ReactNode;
   locale: Locale;
@@ -18,18 +20,33 @@ export function SiteRouteChrome({
   siteFooter: ReactNode;
   dentalClinicHeader: ReactNode;
   dentalClinicFooter: ReactNode;
+  hrSystemHeader: ReactNode;
+  hrSystemFooter: ReactNode;
 }) {
   const pathname = usePathname();
   const normalizedPathname = pathname.replace(/\/+$/, "");
   const dentalClinicPath =
     locale === "ar" ? "/ar/projects/dental-clinic" : "/projects/dental-clinic";
   const isDentalClinicPage = normalizedPathname === dentalClinicPath;
+  const hrSystemPath = locale === "ar" ? "/ar/projects/hr-system" : "/projects/hr-system";
+  const isHrSystemPage = normalizedPathname === hrSystemPath;
+
+  const header = isDentalClinicPage
+    ? dentalClinicHeader
+    : isHrSystemPage
+      ? hrSystemHeader
+      : siteHeader;
+  const footer = isDentalClinicPage
+    ? dentalClinicFooter
+    : isHrSystemPage
+      ? hrSystemFooter
+      : siteFooter;
 
   return (
     <>
-      {isDentalClinicPage ? dentalClinicHeader : siteHeader}
+      {header}
       {children}
-      {isDentalClinicPage ? dentalClinicFooter : siteFooter}
+      {footer}
     </>
   );
 }

@@ -5,6 +5,7 @@ import {
   DentalClinicFooter,
   DentalClinicHeader,
 } from "@/components/layout/dental-clinic-chrome";
+import { HrSystemFooter, HrSystemHeader } from "@/components/layout/hr-system-chrome";
 import { ScrollProgress } from "@/components/layout/scroll-progress";
 import { SiteRouteChrome } from "@/components/layout/site-route-chrome";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
@@ -48,6 +49,8 @@ export function SiteShell({
           siteFooter={<Footer />}
           dentalClinicHeader={<DentalClinicHeader locale={locale} />}
           dentalClinicFooter={<DentalClinicFooter locale={locale} />}
+          hrSystemHeader={<HrSystemHeader locale={locale} />}
+          hrSystemFooter={<HrSystemFooter locale={locale} />}
         >
           <main id="main-content" className="flex-1">
             <PageTransition>{children}</PageTransition>

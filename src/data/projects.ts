@@ -2807,6 +2807,183 @@ export const PROJECTS: Project[] = [
       "HTML5",
       "CSS3"
     ]
+  },
+  {
+    "id": "hr-system",
+    "title": { "en": "HR Management System", "ar": "نظام الموارد البشرية" },
+    "category": "web-apps",
+    "featured": true,
+    "coverImage": "/images/projects/hr-system/hr-dashboard.png",
+    "coverIsScreenshot": true,
+    "screenshots": [
+      "/images/projects/hr-system/hr-dashboard.png",
+      "/images/projects/hr-system/hr-employees.png",
+      "/images/projects/hr-system/hr-attendance.png",
+      "/images/projects/hr-system/hr-payroll.png"
+    ],
+    "summary": {
+      "en": "A complete human resources platform for employee records, attendance, leave approvals, payroll, recruitment, reporting, role-based security, and self-service workflows.",
+      "ar": "منظومة متكاملة للموارد البشرية تشمل ملفات الموظفين والحضور والإجازات والرواتب والتوظيف والتقارير والصلاحيات وخدمات الموظف الذاتية."
+    },
+    "caseStudy": {
+      "overview": {
+        "en": "A role-based HR operations platform designed to connect employee administration, workforce attendance, payroll, recruitment, approvals, and auditability in one system.",
+        "ar": "منظومة موارد بشرية مبنية على الأدوار والصلاحيات تربط إدارة الموظفين والحضور والرواتب والتوظيف والموافقات وسجل التدقيق في نظام واحد."
+      },
+      "problem": {
+        "en": "HR teams often manage employee data, attendance, leaves, payroll, recruitment, and approvals across disconnected documents and applications. This creates duplicate records, slow decisions, weak traceability, inconsistent permissions, and limited visibility into workforce activity.",
+        "ar": "تعتمد أقسام الموارد البشرية غالباً على ملفات ورسائل وأنظمة منفصلة لإدارة بيانات الموظفين والحضور والإجازات والرواتب والتوظيف والموافقات، مما يؤدي لتكرار السجلات وتباطؤ القرارات وضعف التتبع وتفاوت الصلاحيات."
+      },
+      "solution": {
+        "en": "The system provides a centralized employee directory, HR dashboards, attendance and leave workflows, payroll management, recruitment tracking, reports, self-service pages, and granular administrative controls with audit logging.",
+        "ar": "يوفر النظام دليل موظفين مركزياً ولوحات موارد بشرية وعملية حضور وإجازات واضحة، وإدارة الرواتب والتوظيف والتقارير، وخدمات ذاتية للموظف، وصلاحيات إدارية دقيقة مع سجل تدقيق شامل."
+      },
+      "features": [
+        {
+          "title": { "en": "Employee Records & Organizational Structure", "ar": "سجلات الموظفين والهيكل التنظيمي" },
+          "description": { "en": "Central employee profiles, departments, positions, contracts, documents, lifecycle actions, and organizational reporting.", "ar": "ملفات موظفين مركزية، والأقسام والمناصب والعقود والمستندات وتغييرات دورة العمل والتقارير التنظيمية." }
+        },
+        {
+          "title": { "en": "Departments & Positions", "ar": "الأقسام والمناصب الوظيفية" },
+          "description": { "en": "Create and organize departments, positions, reporting structures, and department-level workforce records.", "ar": "إنشاء وتنظيم الأقسام والمناصب والمسارات الإدارية وتوزيع القوى العاملة على الأقسام." }
+        },
+        {
+          "title": { "en": "Contracts & Renewal Tracking", "ar": "العقود وتجديدها" },
+          "description": { "en": "Manage employee contracts, contract periods, expiring contracts, renewals, amendments, and contract status.", "ar": "إدارة عقود الموظفين ومددها والعقود القريبة من الانتهاء وتجديدها وتعديلها ومتابعة حالتها." }
+        },
+        {
+          "title": { "en": "Employee Lifecycle & Termination", "ar": "دورة حياة الموظف وإنهاء الخدمة" },
+          "description": { "en": "Onboarding, employee changes, transfers, lifecycle templates, termination workflows, and return-to-work commitments.", "ar": "التعيين والتغييرات الوظيفية والنقل وقوالب دورة الحياة وإنهاء الخدمة والعودة للعمل والتعهدات." }
+        },
+        {
+          "title": { "en": "Medical Requests", "ar": "الطلبات الطبية" },
+          "description": { "en": "Receive and review employee medical requests, supporting documents, approvals, and printed records.", "ar": "استلام ومراجعة الطلبات الطبية للموظفين ومستنداتها وحالتها وموافقاتها والسجلات المطبوعة." }
+        },
+        {
+          "title": { "en": "Attendance, Shifts & Leave Management", "ar": "الحضور والورديات والإجازات" },
+          "description": { "en": "Attendance records, shift assignments, corrections, leave requests and approvals, balances, overtime, and daily attendance visibility.", "ar": "سجلات الحضور وإسناد الورديات وتصحيح الحضور والإجازات والموافقات والأرصدة والعمل الإضافي ورؤية الحضور اليومي." }
+        },
+        {
+          "title": { "en": "Attendance Settings & Proof", "ar": "إعدادات الحضور وإثباتاته" },
+          "description": { "en": "Configure attendance rules, proof requirements, absence notes, and return-to-work procedures.", "ar": "ضبط قواعد الحضور ومتطلبات الإثبات وإشعارات الغياب وإجراءات العودة للعمل." }
+        },
+        {
+          "title": { "en": "Biometric Devices & Shift Management", "ar": "أجهزة البصمة وإدارة الورديات" },
+          "description": { "en": "Manage biometric devices, shifts, employee-shift assignments, and synchronization with attendance records.", "ar": "إدارة أجهزة البصمة والورديات وربط الموظفين بالورديات ومزامنة بيانات الحضور والانصراف." }
+        },
+        {
+          "title": { "en": "Attendance Corrections & Overtime", "ar": "تصحيحات الحضور والعمل الإضافي" },
+          "description": { "en": "Submit and approve attendance corrections, overtime requests, and proof of attendance reports.", "ar": "تقديم واعتماد تصحيحات الحضور والساعات الإضافية وطلبات الإثبات والتقارير التفصيلية." }
+        },
+        {
+          "title": { "en": "Leave Types, Balances & Allocations", "ar": "أنواع الإجازات والأرصدة والتخصيصات" },
+          "description": { "en": "Configure leave types, annual allocations, department or employee-specific balances, and bulk allocation.", "ar": "إعداد أنواع الإجازات والتخصيصات السنوية وأرصدة الأقسام والموظفين والتخصيص الجماعي." }
+        },
+        {
+          "title": { "en": "Shift Swap Requests", "ar": "طلبات تبديل الورديات" },
+          "description": { "en": "Submit, review, approve or reject shift swap requests and keep the resulting schedule traceable.", "ar": "تقديم ومراجعة واعتماد أو رفض طلبات تبديل الورديات والحفاظ على سجل الجدولة الناتج." }
+        },
+        {
+          "title": { "en": "Payroll & Compensation", "ar": "الرواتب والتعويضات" },
+          "description": { "en": "Payroll cycles, employee salaries, allowances, deductions, loans, benefits, and compensation-related workflows.", "ar": "دورات مسير الرواتب والمرتبات والبدلات والاستقطاعات والسلف والمزايا ومسارات التعويضات." }
+        },
+        {
+          "title": { "en": "Allowances, Deductions & Loans", "ar": "البدلات والاستقطاعات والسلف" },
+          "description": { "en": "Maintain allowance and deduction types, employee loans, repayment records, and payroll inputs.", "ar": "إدارة أنواع البدلات والاستقطاعات وسلف الموظفين وسدادها ومدخلات مسير الرواتب." }
+        },
+        {
+          "title": { "en": "Benefits & Employee Assets", "ar": "المزايا وعهد الموظفين" },
+          "description": { "en": "Manage company benefits and employee assets, assignments, return status, and asset records.", "ar": "إدارة مزايا الشركة وأصول الموظفين والتسليم والاستلام وحالة العهد والسجلات المرتبطة بها." }
+        },
+        {
+          "title": { "en": "Recruitment & Employee Lifecycle", "ar": "التوظيف ودورة حياة الموظف" },
+          "description": { "en": "Recruitment dashboard, candidate requests, onboarding, transfers, disciplinary actions, termination, and return-to-work processes.", "ar": "لوحة التوظيف وطلبات المرشحين والتعيين والنقل والإجراءات التأديبية وإنهاء الخدمة والعودة للعمل." }
+        },
+        {
+          "title": { "en": "Vacancies, Applications & Interviews", "ar": "الوظائف الشاغرة والتطبيقات والمقابلات" },
+          "description": { "en": "Publish vacancies, receive applications, track applicants, schedule interviews, and update recruitment stages.", "ar": "عرض الوظائف واستلام الطلبات ومتابعة المتقدمين وجدولة المقابلات وتحديث مراحل التوظيف." }
+        },
+        {
+          "title": { "en": "Job Offers & Recruitment Analytics", "ar": "عروض العمل وتحليلات التوظيف" },
+          "description": { "en": "Create and track job offers, recruitment outcomes, open positions, and hiring activity.", "ar": "إنشاء ومتابعة عروض العمل ونتائج التوظيف والوظائف المفتوحة ونشاط التعيين." }
+        },
+        {
+          "title": { "en": "Performance Goals & Evaluations", "ar": "الأهداف والتقييمات والأداء" },
+          "description": { "en": "Set performance goals and metrics, conduct evaluations, record feedback, and review performance analytics.", "ar": "تحديد أهداف ومؤشرات الأداء وإجراء التقييمات وتسجيل التغذية الراجعة واستعراض تحليلات الأداء." }
+        },
+        {
+          "title": { "en": "Training & Development", "ar": "التدريب والتطوير" },
+          "description": { "en": "Organize training records, courses or internal programs, participants, and employee development activity.", "ar": "تنظيم سجلات التدريب والدورات والبرامج الداخلية والمتدربين ونشاط التطوير الوظيفي." }
+        },
+        {
+          "title": { "en": "Discipline, Warnings & Absence Actions", "ar": "الإجراءات التأديبية والتحذيرات والغياب" },
+          "description": { "en": "Record warnings, absence-related deductions, disciplinary actions, sanction details, and printed warning documents.", "ar": "تسجيل التحذيرات والاستقطاعات المرتبطة بالغياب والإجراءات التأديبية وتفاصيل الجزاءات والمستندات المطبوعة." }
+        },
+        {
+          "title": { "en": "Career & Succession Planning", "ar": "التخطيط الوظيفي والتخطيط للخلافة" },
+          "description": { "en": "Define career paths, succession plans, candidates, and development steps for strategic roles.", "ar": "تحديد المسارات الوظيفية وخطط الخلافة والمرشحين وخطوات التطوير للمناصب الحساسة والاستراتيجية." }
+        },
+        {
+          "title": { "en": "Role-Based Security & Audit Trail", "ar": "الأدوار والصلاحيات وسجل التدقيق" },
+          "description": { "en": "Granular role permissions, user management, license controls, integration settings, two-factor authentication, and detailed activity audit logs.", "ar": "صلاحيات أدوار دقيقة وإدارة المستخدمين والتحكم بالرخصة والإعدادات التكاملية والمصادقة الثنائية وسجل تدقيق تفصيلي." }
+        },
+        {
+          "title": { "en": "User-Employee Linking", "ar": "ربط المستخدمين بالموظفين" },
+          "description": { "en": "Link system accounts to employee profiles and control their role and self-service access.", "ar": "ربط حسابات النظام بملفات الموظفين والتحكم بدورهم وصلاحية الخدمات الذاتية." }
+        },
+        {
+          "title": { "en": "Permissions Matrix & Role Management", "ar": "مصفوفة الصلاحيات وإدارة الأدوار" },
+          "description": { "en": "Manage roles and granular permission actions for pages, modules, approval, create, edit and delete operations.", "ar": "إدارة الأدوار والصلاحيات التفصيلية للصفحات والوحدات والموافقات والإنشاء والتعديل والحذف." }
+        },
+        {
+          "title": { "en": "Security Audit & 2FA", "ar": "التدقيق الأمني والمصادقة الثنائية" },
+          "description": { "en": "Review login and activity audit logs, exports, suspicious actions, and two-factor authentication status.", "ar": "مراجعة سجلات الدخول والأنشطة والتصدير والإجراءات الحساسة وحالة المصادقة الثنائية." }
+        },
+        {
+          "title": { "en": "Employee Self-Service", "ar": "الخدمات الذاتية للموظف" },
+          "description": { "en": "Personal dashboards, profile, attendance, payslips, leave requests, documents, policies, notifications, and pending approval requests.", "ar": "لوحة الموظف الشخصية والملف والحضور والراتب وطلبات الإجازة والمستندات والسياسات والإشعارات والموافقات." }
+        },
+        {
+          "title": { "en": "My Profile, Attendance & Salary", "ar": "ملفي وحضوري وراتبي" },
+          "description": { "en": "Employees can view their profile, attendance, linked payroll and salary information from a dedicated self-service area.", "ar": "يعرض الموظف ملفه وحضوره ومعلومات راتبه المرتبطة به من منطقة خدمات ذاتية منفصلة." }
+        },
+        {
+          "title": { "en": "My Leaves, Documents & Requests", "ar": "إجازاتي ومستنداتي وطلباتي" },
+          "description": { "en": "Employee leave requests, personal documents, general requests, policies and shift swap requests from one dashboard.", "ar": "طلبات الإجازة والمستندات الشخصية والطلبات العامة والسياسات وتبديل الورديات من لوحة واحدة." }
+        },
+        {
+          "title": { "en": "Reports & Workforce Analytics", "ar": "التقارير وتحليلات القوى العاملة" },
+          "description": { "en": "Operational and HR reports for attendance, workforce distribution, employee activity, recruitment, payroll summaries, and management decisions.", "ar": "تقارير تشغيلية للموارد البشرية تغطي الحضور وتوزيع القوى العاملة ونشاط الموظفين والتوظيف وملخص الرواتب ودعم القرار الإداري." }
+        },
+        {
+          "title": { "en": "Employee, Attendance, Leave & Payroll Reports", "ar": "تقارير الموظفين والحضور والإجازات والرواتب" },
+          "description": { "en": "Generate employee reports, position statements, attendance proof, leave reports, salary reports, income tax reports and turnover analysis.", "ar": "إصدار تقارير الموظفين وكشف الموقف والحضور والإجازات والرواتب والضريبة ودوران الموظفين." }
+        },
+        {
+          "title": { "en": "Organizational Chart & Management Tools", "ar": "الهيكل التنظيمي وأدوات الإدارة" },
+          "description": { "en": "Display the organization chart and manage approvals, letters and certificates, policies, notifications and company settings.", "ar": "عرض الهيكل التنظيمي وإدارة الموافقات والخطابات والشهادات والسياسات والإشعارات وإعدادات الشركة." }
+        },
+        {
+          "title": { "en": "Notifications & Email Settings", "ar": "الإشعارات وإعدادات البريد" },
+          "description": { "en": "Control notification center entries, email templates, notification settings, integrations and communication preferences.", "ar": "التحكم بمركز الإشعارات وقوالب البريد وإعدادات التنبيه والتكاملات وتفضيلات الاتصال." }
+        },
+        {
+          "title": { "en": "Director & Executive Dashboard", "ar": "لوحة المدير والمكتب الإداري" },
+          "description": { "en": "Separate director workspace for executive visibility, HR oversight, reports and operational decisions.", "ar": "مساحة منفصلة للمدير لمتابعة التقارير والموارد البشرية واتخاذ القرارات الإدارية والرقابية." }
+        }
+      ],
+      "audience": [
+        { "en": "HR managers and directors", "ar": "مديرو الموارد البشرية والمدراء" },
+        { "en": "Employees and team leaders", "ar": "الموظفون وقادة الفرق" },
+        { "en": "Payroll and finance specialists", "ar": "مسؤولو الرواتب والمالية" },
+        { "en": "System administrators and security teams", "ar": "مديرو الأنظمة وفرق الأمن" }
+      ],
+      "architecture": {
+        "en": "ASP.NET Core MVC system using Entity Framework Core and SQL Server, with Area-based modules, Identity-based authentication, role permissions, and operational HR workflow services.",
+        "ar": "نظام ASP.NET Core MVC يعتمد Entity Framework Core وSQL Server، ويقسم الوحدات عبر Areas مع المصادقة والهوية والصلاحيات وخدمات مسارات الموارد البشرية."
+      }
+    },
+    "tech": ["ASP.NET Core MVC", "Entity Framework Core", "SQL Server", "C#", "Identity", "Bootstrap", "Chart.js"]
   }
 ];
 
