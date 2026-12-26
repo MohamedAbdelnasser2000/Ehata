@@ -276,6 +276,22 @@ export function HrSystemLandingPage({
         </div>
       </section>
 
+      <section id="hr-modules" className="scroll-mt-24 py-12">
+        <h2 className="mb-7 text-2xl font-extrabold md:text-3xl">{copy.modulesTitle}</h2>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((feature, index) => {
+            const Icon = icons[index % icons.length];
+            return (
+              <article key={feature.title} className="rounded-2xl border border-line bg-surface p-6">
+                <div className="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-blue/10 text-blue"><Icon className="h-5 w-5" /></div>
+                <h3 className="font-bold">{feature.title}</h3>
+                <p className="mt-3 text-sm leading-7 text-muted">{feature.description}</p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
       <section id="hr-screenshots" className="scroll-mt-24 py-10">
         <div className="mb-7">
           <span className="text-xs font-bold uppercase tracking-[0.16em] text-blue">{copy.overview}</span>
@@ -294,22 +310,6 @@ export function HrSystemLandingPage({
               </figcaption>
             </figure>
           ))}
-        </div>
-      </section>
-
-      <section id="hr-modules" className="scroll-mt-24 py-12">
-        <h2 className="mb-7 text-2xl font-extrabold md:text-3xl">{copy.modulesTitle}</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature, index) => {
-            const Icon = icons[index % icons.length];
-            return (
-              <article key={feature.title} className="rounded-2xl border border-line bg-surface p-6">
-                <div className="mb-5 grid h-11 w-11 place-items-center rounded-xl bg-blue/10 text-blue"><Icon className="h-5 w-5" /></div>
-                <h3 className="font-bold">{feature.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-muted">{feature.description}</p>
-              </article>
-            );
-          })}
         </div>
       </section>
 
