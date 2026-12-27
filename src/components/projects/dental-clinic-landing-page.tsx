@@ -90,6 +90,8 @@ export function DentalClinicLandingPage({
           "حجز موعد أونلاين",
           "الأسئلة واتصل بنا والتقييمات",
           "دخول وربط فريق العيادة",
+          "تعدد الفروع والتبديل بين الفروع",
+          "مساعد ذكاء اصطناعي داخل واجهة الإدارة",
         ],
         screenshotsEyebrow: "من داخل لوحة الإدارة",
         screenshotsTitle: "كل مسار تشغيلي موثّق بلقطة من التطبيق.",
@@ -167,6 +169,24 @@ export function DentalClinicLandingPage({
             height: 1280,
             title: "التقارير التشغيلية",
             description: "استعراض مؤشرات النشاط والمتابعة المالية للعيادة.",
+          },
+          {
+            src: "/images/projects/dental-clinic/admin-branches.png",
+            height: 1080,
+            title: "إدارة الفروع",
+            description: "إضافة الفروع وتحديد الفرع النشط وربط المستخدمين والبيانات التشغيليّة بكل فرع.",
+          },
+          {
+            src: "/images/projects/dental-clinic/admin-ai-settings.png",
+            height: 1080,
+            title: "إعدادات الذكاء الاصطناعي",
+            description: "ضبط مزود Gemini والتحليلات السريرية والمساعد المحلي ومراجعة الأشعة ومستويات تفعيلها لكل فرع.",
+          },
+          {
+            src: "/images/projects/dental-clinic/admin-ai-assistant.png",
+            height: 1080,
+            title: "المساعد الذكي داخل لوحة الإدارة",
+            description: "محادثة آمنة تساعد الموظفين في البحث والتنقل وطلب الملخصات والتقارير والصلاحيات المتاحة.",
           },
         ],
         modulesEyebrow: "منظومة متكاملة",
@@ -275,6 +295,8 @@ export function DentalClinicLandingPage({
           "Online appointment booking",
           "Contact, inquiries, and reviews",
           "Staff portal access",
+          "Multiple branches and branch switching",
+          "In-workspace AI assistant",
         ],
         screenshotsEyebrow: "Inside the administration workspace",
         screenshotsTitle: "Real application screens for each workflow.",
@@ -340,6 +362,24 @@ export function DentalClinicLandingPage({
             height: 1280,
             title: "Operational reports",
             description: "Review clinic activity and financial reporting.",
+          },
+          {
+            src: "/images/projects/dental-clinic/admin-branches.png",
+            height: 1080,
+            title: "Branch management",
+            description: "Create locations, switch the active branch, assign staff, and isolate operational data.",
+          },
+          {
+            src: "/images/projects/dental-clinic/admin-ai-settings.png",
+            height: 1080,
+            title: "AI configuration",
+            description: "Configure Gemini, local analytics, clinical assistance, communication drafts, and X-ray review per branch.",
+          },
+          {
+            src: "/images/projects/dental-clinic/admin-ai-assistant.png",
+            height: 1080,
+            title: "AI assistant in the workspace",
+            description: "Permission-aware chat for search, navigation, summaries, reports, and low-stock or appointment insights.",
           },
         ],
         modulesEyebrow: "An integrated workspace",
@@ -626,14 +666,27 @@ export function DentalClinicLandingPage({
               key={screen.src}
               className="overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_18px_48px_-32px_rgba(10,16,51,0.55)]"
             >
-              <div className="overflow-hidden bg-[#0b1226]">
-                <Image
+              <div
+                className={
+                  screen.src.endsWith("admin-branches.png") ||
+                  screen.src.endsWith("admin-ai-settings.png") ||
+                  screen.src.endsWith("admin-ai-assistant.png")
+                    ? "aspect-[16/9] overflow-hidden bg-[#eef3f8]"
+                    : "overflow-hidden bg-[#eef3f8]"
+                }
+              >
+                <img
                   src={screen.src}
                   alt={screen.title}
-                  width={1920}
-                  height={screen.height}
-                  unoptimized
-                  className="block h-auto w-full"
+                  loading="lazy"
+                  decoding="async"
+                  className={
+                    screen.src.endsWith("admin-branches.png") ||
+                    screen.src.endsWith("admin-ai-settings.png") ||
+                    screen.src.endsWith("admin-ai-assistant.png")
+                      ? "h-full w-full object-contain object-top"
+                      : "h-auto w-full"
+                  }
                 />
               </div>
               <figcaption className="px-5 py-4">

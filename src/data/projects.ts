@@ -345,6 +345,46 @@ export const PROJECTS: Project[] = [
         },
         {
           "title": {
+            "en": "Multi-Branch Clinic Operations & Branch Switching",
+            "ar": "إدارة تعدد الفروع والتبديل بين فروع العيادة"
+          },
+          "description": {
+            "en": "Creates and manages multiple clinic locations, assigns staff to branches, switches the active operating branch, supports all-branch reporting, and isolates branch-specific clinical and financial data.",
+            "ar": "إضافة وإدارة عدة فروع للعيادة، وربط المستخدمين والفريق بكل فرع، والتبديل إلى الفرع النشط، ودعم التقارير لجميع الفروع مع عزل البيانات السريرية والمالية لكل فرع."
+          }
+        },
+        {
+          "title": {
+            "en": "AI Workspace Assistant & Context-Aware Navigation",
+            "ar": "مساعد الذكاء الاصطناعي للمكان الطبي والتنقل الذكي"
+          },
+          "description": {
+            "en": "A role-aware AI workspace assistant answers operational queries, searches accessible records, opens permission-safe navigation targets, summarizes financial and inventory information, and separates local analytics from external Gemini responses.",
+            "ar": "مساعد ذكاء اصطناعي مخصص لمكان العمل يفهم صلاحيات المستخدم، ويبحث في السجلات المسموح بها، ويقترح وينفذ روابط التنقل الآمنة، ويعرض ملخصات مالية ومخزنية، ويربط التحليلات المحلية مزود Gemini الخارجي دون تجاوز صلاحيات المستخدم."
+          }
+        },
+        {
+          "title": {
+            "en": "Clinical AI Summaries, Prescriptions & X-Ray Review",
+            "ar": "ملخصات سريرية ووصفات ودعم مراجعة الأشعة بالذكاء الاصطناعي"
+          },
+          "description": {
+            "en": "Provides pre-visit clinical summaries, AI-assisted communication drafts, and X-ray review support with PII protection, medical disclaimers, human-review records, branch-level feature controls, and encrypted API key management.",
+            "ar": "يوفر ملخصات قبل الزيارة ودروساً تواصلية ذكية ومساعدة مراجعة صور الأشعة مع إخفاء بيانات التعريف الشخصية والتنبيهات الطبية والتسجيل للمراجعة البشرية وضبط كل ميزة حسب الفرع وإدارة مفاتيح المزود مشفرة."
+          }
+        },
+        {
+          "title": {
+            "en": "Local Predictive Analytics & Operational Insights",
+            "ar": "تحليلات تنبؤية محلية ورؤى تشغيلية للعيادة"
+          },
+          "description": {
+            "en": "Calculates no-show risk for upcoming appointments, forecasts inventory coverage and reorder quantities, flags expiring batches, and surfaces critical operational alerts without exposing patient data outside the clinic.",
+            "ar": "يتنبأ بخطر غياب المريض عن المواعيد القادمة، ويقدّر تغطية المخزون وكميات إعادة الطلب، ويكشف الدفعات القريبة الانتهاء ويحذر من الحالات الحرجة مع الحفاظ على خصوصية بيانات المرضى داخل نطاق العيادة."
+          }
+        },
+        {
+          "title": {
             "en": "Doctor Commission Calculation & Clinic Analytics",
             "ar": "حساب نسب وعمولات الأطباء والتقارير المالية"
           },
