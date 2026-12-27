@@ -83,7 +83,7 @@ export function CourseSidebar({ course }: { course: Course }) {
           <EnrollButton
             courseTitle={course.title}
             label={t.coursePage.enroll}
-            className="h-10 px-5 text-sm"
+            className="h-11 px-5 text-sm"
           />
         </div>
       </div>

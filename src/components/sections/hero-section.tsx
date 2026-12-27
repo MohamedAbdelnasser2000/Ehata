@@ -48,7 +48,7 @@ export function HeroSection() {
 
           <a
             href="#intro"
-            className="mt-3 inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-blue"
+            className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm text-muted transition-colors hover:text-blue"
           >
             <ArrowDown className="h-4 w-4" aria-hidden />
             {t.common.scrollDown}

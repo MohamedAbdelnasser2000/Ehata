@@ -172,7 +172,7 @@ export function ServiceDetailPage({
           <ol className="flex flex-wrap items-center gap-2 text-sm text-muted">
             <li>
               <Link
-                className="transition-colors hover:text-blue"
+                className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-blue"
                 href={getLocalizedSitePath("/", locale)}
               >
                 {copy.home}
@@ -181,7 +181,7 @@ export function ServiceDetailPage({
             <li aria-hidden="true">/</li>
             <li>
               <Link
-                className="transition-colors hover:text-blue"
+                className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-blue"
                 href={servicesPath}
               >
                 {copy.allServices}
@@ -491,7 +491,7 @@ export function ServiceDetailPage({
           </div>
           <Link
             href={servicesPath}
-            className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-blue hover:text-sky"
+            className="mt-8 inline-flex min-h-11 min-w-11 items-center gap-2 text-sm font-semibold text-blue hover:text-sky"
           >
             <ArrowLeft className="h-4 w-4 rtl:-scale-x-100" aria-hidden />
             {copy.services}

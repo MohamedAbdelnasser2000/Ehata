@@ -86,7 +86,7 @@ export function CourseCard({ course }: { course: Course }) {
 
           <Link
             href={`/academy/${course.slug}`}
-            className="group/link inline-flex items-center gap-1 text-sm font-semibold text-blue transition-colors hover:text-sky"
+            className="group/link inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-blue transition-colors hover:text-sky"
           >
             {t.courses.enroll}
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 rtl:-scale-x-100 rtl:group-hover/link:-translate-x-1" />
@@ -95,7 +95,7 @@ export function CourseCard({ course }: { course: Course }) {
             href={whatsappChatHref(whatsappMessage)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-start gap-1.5 text-xs leading-relaxed text-muted transition-colors hover:text-blue"
+            className="inline-flex min-h-11 items-start gap-1.5 text-xs leading-relaxed text-muted transition-colors hover:text-blue"
           >
             <WhatsAppIcon className="mt-0.5 h-3.5 w-3.5 shrink-0" />
             {t.courses.questionNote}

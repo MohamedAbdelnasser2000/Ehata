@@ -164,12 +164,12 @@ export function BlogArticlePage({
           <nav aria-label={copy.breadcrumb} className="mb-8 text-sm text-muted">
             <Link
               href={getLocalizedSitePath("/", locale)}
-              className="transition-colors hover:text-blue"
+              className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-blue"
             >
               {copy.home}
             </Link>
             <span className="px-2" aria-hidden="true">/</span>
-            <Link href={blogPath} className="transition-colors hover:text-blue">
+            <Link href={blogPath} className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-blue">
               {copy.blog}
             </Link>
             <span className="px-2" aria-hidden="true">/</span>

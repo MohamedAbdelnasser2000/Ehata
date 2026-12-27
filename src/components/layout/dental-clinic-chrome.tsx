@@ -53,7 +53,7 @@ export function DentalClinicHeader({ locale }: { locale: Locale }) {
         aria-label={isArabic ? "التنقل في مشروع عيادة الأسنان" : "Dental clinic project navigation"}
         className="mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between gap-3 px-5 md:px-8"
       >
-        <Link href={projectPath} className="flex min-w-0 items-center gap-3">
+        <Link href={projectPath} className="flex min-h-11 min-w-0 items-center gap-3">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-blue to-[#0a1033] text-white shadow-[0_12px_28px_-14px_rgba(0,87,231,0.8)]">
             <Stethoscope className="h-5 w-5" aria-hidden />
           </span>
@@ -76,7 +76,7 @@ export function DentalClinicHeader({ locale }: { locale: Locale }) {
             <a
               key={item.href}
               href={item.href}
-              className="rounded-full px-3 py-2 text-sm font-semibold text-muted transition-colors duration-300 hover:bg-surface-2 hover:text-foreground"
+              className="inline-flex min-h-11 items-center rounded-full px-3 py-2 text-sm font-semibold text-muted transition-colors duration-300 hover:bg-surface-2 hover:text-foreground"
             >
               {item.label}
             </a>
@@ -86,7 +86,7 @@ export function DentalClinicHeader({ locale }: { locale: Locale }) {
         <div className="flex shrink-0 items-center gap-2">
           <Link
             href={languagePath}
-            className="rounded-full border border-line px-3 py-2 text-xs font-bold text-muted transition-colors duration-300 hover:border-blue/40 hover:text-blue"
+            className="inline-flex min-h-11 items-center rounded-full border border-line px-3 py-2 text-xs font-bold text-muted transition-colors duration-300 hover:border-blue/40 hover:text-blue"
             aria-label={isArabic ? "View this project in English" : "عرض المشروع بالعربية"}
           >
             {copy.language}
@@ -95,7 +95,7 @@ export function DentalClinicHeader({ locale }: { locale: Locale }) {
             href={contactUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-blue px-3 py-2 text-xs font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue/90 sm:px-4 sm:text-sm"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full bg-blue px-3 py-2 text-xs font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue/90 sm:px-4 sm:text-sm"
           >
             <MessageCircle className="h-4 w-4" aria-hidden />
             <span className="hidden sm:inline">{copy.contact}</span>
@@ -118,7 +118,7 @@ export function DentalClinicFooter({ locale }: { locale: Locale }) {
     <footer className="mt-10 border-t border-white/10 bg-[#09112f] text-white">
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 py-12 md:grid-cols-[1.4fr_0.8fr_1fr] md:px-8">
         <div>
-          <Link href={projectPath} className="inline-flex items-center gap-3">
+          <Link href={projectPath} className="inline-flex min-h-11 items-center gap-3">
             <span className="grid h-10 w-10 place-items-center rounded-2xl bg-white/10 text-emerald-200">
               <Stethoscope className="h-5 w-5" aria-hidden />
             </span>
@@ -136,22 +136,22 @@ export function DentalClinicFooter({ locale }: { locale: Locale }) {
           <h3 className="mb-4 text-sm font-bold text-white">{copy.footerLinks}</h3>
           <ul className="space-y-3 text-sm text-slate-300">
             <li>
-              <a className="transition-colors hover:text-white" href="#screenshots">
+              <a className="inline-flex min-h-11 items-center transition-colors hover:text-white" href="#screenshots">
                 {copy.screenshots}
               </a>
             </li>
             <li>
-              <a className="transition-colors hover:text-white" href="#modules">
+              <a className="inline-flex min-h-11 items-center transition-colors hover:text-white" href="#modules">
                 {copy.modules}
               </a>
             </li>
             <li>
-              <a className="transition-colors hover:text-white" href="#plans">
+              <a className="inline-flex min-h-11 min-w-11 items-center justify-center transition-colors hover:text-white" href="#plans">
                 {copy.plans}
               </a>
             </li>
             <li>
-              <Link className="inline-flex items-center gap-2 transition-colors hover:text-white" href={projectsPath}>
+              <Link className="inline-flex min-h-11 items-center gap-2 transition-colors hover:text-white" href={projectsPath}>
                 <BackIcon className="h-4 w-4" aria-hidden />
                 {copy.footerBack}
               </Link>
@@ -165,7 +165,7 @@ export function DentalClinicFooter({ locale }: { locale: Locale }) {
             href={contactUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-sm font-bold text-white transition-colors duration-300 hover:border-emerald-300/60 hover:bg-white/5"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/20 px-4 py-2.5 text-sm font-bold text-white transition-colors duration-300 hover:border-emerald-300/60 hover:bg-white/5"
           >
             <MessageCircle className="h-4 w-4 text-emerald-200" aria-hidden />
             {copy.contact}
@@ -178,7 +178,7 @@ export function DentalClinicFooter({ locale }: { locale: Locale }) {
           <p>
             © {new Date().getFullYear()} {copy.brand}. {copy.rights}
           </p>
-          <Link href={projectsPath} className="transition-colors hover:text-white">
+          <Link href={projectsPath} className="inline-flex min-h-11 items-center transition-colors hover:text-white">
             {copy.footerBack}
           </Link>
         </div>

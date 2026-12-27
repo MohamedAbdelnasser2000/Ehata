@@ -73,7 +73,7 @@ export function CourseHero({ course }: { course: Course }) {
         >
           <Link
             href={getLocalizedSitePath("/", locale)}
-            className="transition-colors hover:text-blue"
+            className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-blue"
           >
             {t.coursePage.breadcrumbHome}
           </Link>
@@ -83,7 +83,7 @@ export function CourseHero({ course }: { course: Course }) {
           />
           <Link
             href={getLocalizedSitePath("/academy/", locale)}
-            className="transition-colors hover:text-blue"
+            className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-blue"
           >
             {t.coursePage.breadcrumbAcademy}
           </Link>

@@ -55,7 +55,7 @@ export function LanguageToggle({ className }: { className?: string }) {
       }}
       aria-label={t.nav.toggleLanguage}
       className={cn(
-        "flex h-10 items-center gap-1.5 rounded-full border border-line bg-surface/60 px-3 text-sm font-semibold text-foreground transition-colors hover:border-blue/40 hover:text-blue",
+        "flex h-11 items-center gap-1.5 rounded-full border border-line bg-surface/60 px-3 text-sm font-semibold text-foreground transition-colors hover:border-blue/40 hover:text-blue",
         className,
       )}
     >

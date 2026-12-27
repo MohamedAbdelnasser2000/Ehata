@@ -67,7 +67,7 @@ export function ProjectsExplorer() {
               aria-pressed={filter === f}
               onClick={() => setFilter(f)}
               className={cn(
-                "relative rounded-full border border-line bg-surface/70 px-5 py-2.5 text-sm font-semibold text-muted backdrop-blur-sm transition-all hover:border-blue/40 hover:text-foreground",
+                "relative min-h-11 rounded-full border border-line bg-surface/70 px-5 py-2.5 text-sm font-semibold text-muted backdrop-blur-sm transition-all hover:border-blue/40 hover:text-foreground",
                 filter === f && "border-transparent text-white shadow-[0_0_18px_rgba(0,87,231,0.4)]",
               )}
             >

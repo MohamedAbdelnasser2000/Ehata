@@ -31,7 +31,7 @@ export function Footer() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={s.label}
-                    className="grid h-10 w-10 place-items-center rounded-full border border-line text-muted transition-colors hover:border-blue/50 hover:text-blue"
+                    className="grid h-11 w-11 place-items-center rounded-full border border-line text-muted transition-colors hover:border-blue/50 hover:text-blue"
                   >
                     <SocialIcon id={s.id} />
                   </a>
@@ -51,7 +51,7 @@ export function Footer() {
               <li key={l.href}>
                 <Link
                   href={getLocalizedSitePath(l.href, locale)}
-                  className="text-[15px] text-muted transition-colors hover:text-blue"
+                  className="inline-flex min-h-11 min-w-11 items-center text-[15px] text-muted transition-colors hover:text-blue"
                 >
                   {t.nav[l.labelKey]}
                 </Link>
@@ -60,7 +60,7 @@ export function Footer() {
             <li>
               <Link
                 href={getBlogIndexPath(locale)}
-                className="text-[15px] text-muted transition-colors hover:text-blue"
+                className="inline-flex min-h-11 min-w-11 items-center text-[15px] text-muted transition-colors hover:text-blue"
               >
                 {t.footer.blog}
               </Link>
@@ -68,7 +68,7 @@ export function Footer() {
             <li>
               <Link
                 href={getLocalizedSitePath("/privacy/", locale)}
-                className="text-[15px] text-muted transition-colors hover:text-blue"
+                className="inline-flex min-h-11 min-w-11 items-center text-[15px] text-muted transition-colors hover:text-blue"
               >
                 {t.footer.privacy}
               </Link>
@@ -86,7 +86,7 @@ export function Footer() {
               <li key={s.id}>
                 <Link
                   href={getLocalizedSitePath("/services/", locale)}
-                  className="text-[15px] text-muted transition-colors hover:text-blue"
+                  className="inline-flex min-h-11 min-w-11 items-center text-[15px] text-muted transition-colors hover:text-blue"
                 >
                   {tr(s.title)}
                 </Link>
@@ -102,13 +102,13 @@ export function Footer() {
           </h3>
           <ul className="flex flex-col gap-2.5 text-[15px] text-muted">
             <li>
-              <a href={`mailto:${CONTACT.email}`} className="hover:text-blue">
+              <a href={`mailto:${CONTACT.email}`} className="inline-flex min-h-11 min-w-11 items-center hover:text-blue">
                 {CONTACT.email}
               </a>
             </li>
             {CONTACT.phones.map((phone) => (
               <li key={phone}>
-                <a href={telHref(phone)} className="hover:text-blue" dir="ltr">
+                <a href={telHref(phone)} className="inline-flex min-h-11 min-w-11 items-center hover:text-blue" dir="ltr">
                   {phone}
                 </a>
               </li>

@@ -71,7 +71,11 @@ export function Navbar() {
         aria-label={t.footer.company}
         className="mx-auto flex h-[72px] w-full max-w-7xl items-center justify-between gap-4 px-5 md:px-8"
       >
-        <Link href={homeHref} className="shrink-0" aria-label="EHATA — Home">
+        <Link
+          href={homeHref}
+          className="inline-flex min-h-11 min-w-11 shrink-0 items-center"
+          aria-label="EHATA — Home"
+        >
           <LogoLockup />
         </Link>
 
@@ -83,7 +87,7 @@ export function Navbar() {
                 href={l.href}
                 aria-current={isActive(l.href) ? "page" : undefined}
                 className={cn(
-                  "relative rounded-full px-4 py-2 text-[15px] font-medium text-muted transition-colors hover:text-foreground",
+                  "relative inline-flex min-h-11 items-center rounded-full px-4 text-[15px] font-medium text-muted transition-colors hover:text-foreground",
                   isActive(l.href) && "text-foreground",
                 )}
               >
@@ -107,11 +111,11 @@ export function Navbar() {
         {/* Mobile: compact toggles + sheet trigger (language moves into the
             sheet so the bar never overflows a 360px viewport) */}
         <div className="flex items-center gap-2 lg:hidden">
-          <ThemeToggle className="h-9 w-9" />
+          <ThemeToggle />
           <DialogPrimitive.Root open={open} onOpenChange={setOpen}>
             <DialogPrimitive.Trigger
               aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-              className="grid h-10 w-10 place-items-center rounded-full border border-line bg-surface/60 text-foreground"
+              className="grid h-11 w-11 place-items-center rounded-full border border-line bg-surface/60 text-foreground"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </DialogPrimitive.Trigger>

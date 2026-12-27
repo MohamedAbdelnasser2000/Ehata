@@ -225,7 +225,7 @@ export function HrSystemLandingPage({
   return (
     <article className="mx-auto w-full max-w-7xl px-5 pb-20 pt-8 md:px-8 md:pt-12">
       <div className="mb-6 flex items-center justify-between">
-        <Link href={getProjectsPath(locale)} className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-blue">
+        <Link href={getProjectsPath(locale)} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted hover:text-blue">
           {isArabic ? <ArrowUpRight className="h-4 w-4" /> : <ArrowLeft className="h-4 w-4" />}
           {copy.back}
         </Link>
@@ -326,7 +326,7 @@ export function HrSystemLandingPage({
               <ul className="mt-5 space-y-3">
                 {plan.features.map((feature) => <li key={feature} className="flex items-start gap-2 text-sm"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />{feature}</li>)}
               </ul>
-              <a href={contactUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex rounded-full bg-[#08152f] px-4 py-2.5 text-sm font-bold text-white">{isArabic ? "اطلب عرضاً" : "Request a quote"}</a>
+              <a href={contactUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[#08152f] px-4 py-2.5 text-sm font-bold text-white">{isArabic ? "اطلب عرضاً" : "Request a quote"}</a>
             </article>
           ))}
         </div>

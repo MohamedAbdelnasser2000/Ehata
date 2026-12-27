@@ -64,7 +64,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-label={t.nav.toggleTheme}
       aria-pressed={isDark}
       className={cn(
-        "relative grid h-10 w-10 place-items-center rounded-full border border-line bg-surface/60 text-foreground transition-colors hover:border-blue/40 hover:text-blue",
+        "relative grid h-11 w-11 place-items-center rounded-full border border-line bg-surface/60 text-foreground transition-colors hover:border-blue/40 hover:text-blue",
         className,
       )}
     >
