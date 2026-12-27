@@ -1576,4 +1576,213 @@ export const NEXT_TOPIC_BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: "ai-finops-business-software-cost-control",
+    category: {
+      en: "AI & software operations",
+      ar: "الذكاء الاصطناعي وتشغيل البرمجيات",
+    },
+    title: {
+      en: "AI FinOps for Business Software: 7 Controls to Prevent Unpredictable AI Costs",
+      ar: "AI FinOps للشركات: كيف تتحكم في تكلفة الذكاء الاصطناعي قبل أن تتضاعف؟",
+    },
+    excerpt: {
+      en: "A practical framework for controlling AI cost, usage, quality, security, and governance inside ERP, SaaS, and internal business systems.",
+      ar: "إطار عملي لإدارة تكلفة الذكاء الاصطناعي واستخدامه وجودته وأمانه داخل أنظمة ERP وSaaS والبرمجيات التشغيلية.",
+    },
+    publishedAt: "2026-12-27",
+    readingMinutes: 9,
+    serviceId: "custom-software",
+    relatedProjectId: "enterprise-erp",
+    sections: [
+      {
+        heading: {
+          en: "AI is becoming an operational cost, not a separate experiment",
+          ar: "الذكاء الاصطناعي أصبح تكلفة تشغيلية، لا تجربة منفصلة",
+        },
+        paragraphs: [
+          {
+            en: "AI is moving from isolated demos into ERP workflows, SaaS products, logistics tools, clinic systems, and internal dashboards. In that context, every request may consume a different amount of compute, call a different model, or require human review.",
+            ar: "انتقل الذكاء الاصطناعي من التجارب المنفصلة إلى أنظمة ERP ومنتجات SaaS وأدوات اللوجستيات والعيادات ولوحات الإدارة. وفي هذا السياق، قد يستهلك كل طلب كمية مختلفة من الموارد، أو يستدعي نموذجًا آخر، أو يحتاج مراجعة بشرية.",
+          },
+          {
+            en: "The problem is not only the model invoice. The real cost includes infrastructure, storage, engineering time, review, retries, security controls, and the work needed to correct an inaccurate response.",
+            ar: "المشكلة ليست في فاتورة النموذج وحدها. التكلفة الحقيقية تشمل البنية التحتية والتخزين ووقت التطوير والمراجعة وإعادة المحاولة وضوابط الأمان والعمل المطلوب لتصحيح الإجابات غير الدقيقة.",
+          },
+        ],
+      },
+      {
+        heading: {
+          en: "What AI FinOps means",
+          ar: "ما المقصود بـAI FinOps؟",
+        },
+        paragraphs: [
+          {
+            en: "AI FinOps is an operating framework for managing AI cost, usage, quality, and risk as a business service. It answers four questions: what workloads are running, who uses them, what they cost, and which actions require approval.",
+            ar: "AI FinOps هو إطار تشغيلي لإدارة تكلفة الذكاء الاصطناعي واستخدامه وجودته ومخاطره كخدمة أعمال. يجيب عن أربعة أسئلة: ما المهام التي تعمل؟ من يستخدمها؟ ما تكلفتها؟ وأي الإجراءات تحتاج موافقة؟",
+          },
+          {
+            en: "A useful FinOps program does not optimize cost in isolation. It measures cost together with output quality, response time, failure rate, and the amount of human review required.",
+            ar: "لا يهدف برنامج FinOps الناجح إلى خفض التكلفة فقط. بل يقيس التكلفة مع جودة النتيجة وزمن الاستجابة ونسبة الأخطاء وحجم المراجعة البشرية المطلوبة.",
+          },
+        ],
+      },
+      {
+        heading: {
+          en: "1. Inventory every AI workload",
+          ar: "1. احصر كل استخدام للـAI",
+        },
+        paragraphs: [
+          {
+            en: "Before optimizing anything, document every feature that uses AI. Record the feature name, model, trigger, average request size, user role, expected outcome, and current cost.",
+            ar: "قبل تحسين أي شيء، وثّق كل ميزة تستخدم AI. سجّل اسم الميزة والنموذج وسبب الاستدعاء وحجم الطلب المتوقع ودور المستخدم والنتيجة المطلوبة والتكلفة الحالية.",
+          },
+          {
+            en: "This inventory creates a baseline. It also exposes duplicate workflows that could use the same cached result or a simpler rule-based process.",
+            ar: "هذه القائمة تمنحك خطًا أساسياً للقياس، وتكشف أيضًا المهام المكررة التي يمكن أن تستخدم نتيجة مخزنة مؤقتًا أو قاعدة ثابتة بدل استدعاء النموذج.",
+          },
+        ],
+      },
+      {
+        heading: {
+          en: "2. Route requests to the right model",
+          ar: "2. وجه الطلب إلى النموذج المناسب",
+        },
+        paragraphs: [
+          {
+            en: "Not every task needs the strongest model. Classification, extraction, simple rewriting, and routine filtering can often use a smaller model. Complex analysis, sensitive decisions, and multi-step reasoning may require a stronger one.",
+            ar: "ليس كل مهمة تحتاج أقوى نموذج. التصنيف واستخراج البيانات وإعادة الصياغة البسيطة والتصفية الروتينية يمكن أن تستخدم نموذجًا أصغر، بينما التحليل المعقد والقرارات الحساسة والتفكير متعدد الخطوات قد تحتاج نموذجًا أقوى.",
+          },
+          {
+            en: "Model routing is a policy decision, not only a technical optimization. The system should know when a task is low risk, when a stronger model is required, and when a deterministic rule is safer.",
+            ar: "توجيه النماذج قرار تشغيلي وليس تحسينًا تقنيًا فقط. يجب أن يعرف النظام متى تكون المهمة منخفضة المخاطر، ومتى يلزم نموذج أقوى، ومتى تكون قاعدة ثابتة أكثر أمانًا.",
+          },
+        ],
+      },
+      {
+        heading: {
+          en: "3. Cache repeatable results",
+          ar: "3. استخدم التخزين المؤقت للنتائج المتكررة",
+        },
+        paragraphs:[
+          {
+            en: "If users repeatedly ask about the same document, policy, customer data, or report, the system should avoid sending the same request to a model every time.",
+            ar: "إذا كان المستخدمون يسألون مرارًا عن المستند نفسه أو السياسة أو بيانات العميل أو التقرير، فلا ينبغي إرسال الطلب نفسه إلى النموذج في كل مرة.",
+          },
+          {
+            en: "Caching should include clear expiry rules. A cached answer is useful only while the underlying data remains valid.",
+            ar: "يجب أن يتضمن التخزين المؤقت قواعد انتهاء واضحة. فالنتيجة المخزنة مفيدة فقط طالما بقيت البيانات الأساسية صحيحة.",
+          },
+        ],
+      },
+      {
+        heading: {
+          en: "4. Set budgets, quotas, and operation limits",
+          ar: "4. ضع حدودًا للـtokens والعمليات",
+        },
+        paragraphs: [
+          {
+            en: "Define maximum tokens per request, daily or monthly quotas, the maximum number of agent calls in one workflow, and the situations that require human approval.",
+            ar: "حدّد الحد الأقصى للـtokens في كل طلب، والحد اليومي أو الشهري، وأقصى عدد لاستدعاءات الـagents داخل المهمة الواحدة، والحالات التي تحتاج موافقة بشرية.",
+          },
+          {
+            en: "These limits protect the product from runaway loops, unusually long prompts, and usage patterns that were not anticipated during the pilot.",
+            ar: "تحمي هذه الحدود المنتج من الحلقات غير المنتهية والطلبات الطويلة بشكل غير متوقع وأنماط الاستخدام التي لم تظهر أثناء التجربة الأولية.",
+          },
+        ],
+      },
+      {
+        heading: {
+          en: "5. Measure cost and quality together",
+          ar: "5. راقب التكلفة والجودة معًا",
+        },
+        paragraphs: [
+          {
+            en: "A low-cost answer is not useful if it is inaccurate. Track cost per workflow, accepted answer rate, correction rate, response time, human review rate, and failed or retried requests.",
+            ar: "الإجابة منخفضة التكلفة ليست مفيدة إذا كانت غير دقيقة. راقب التكلفة لكل مسار وجودة الإجابة ونسبة التصحيح وزمن الاستجابة وحجم المراجعة البشرية والطلبات الفاشلة أو المعاد تشغيلها.",
+          },
+          {
+            en: "This separates a genuinely efficient workflow from a workflow that simply shifts cost to employees, support teams, or customers.",
+            ar: "يفصل هذا بين مسار فعال فعلاً ومسار ينقل التكلفة فقط إلى الموظفين أو فريق الدعم أو العميل.",
+          },
+        ],
+      },
+      {
+        heading: {
+          en: "6. Protect sensitive data and high-impact actions",
+          ar: "6. احمِ البيانات الحساسة والإجراءات عالية التأثير",
+        },
+        paragraphs: [
+          {
+            en: "Remove unnecessary personal data before sending a request to an external model. Apply role-based permissions, audit logs, retention rules, and human approval for actions that change financial, medical, or operational records.",
+            ar: "احذف البيانات الشخصية غير الضرورية قبل إرسال الطلب إلى نموذج خارجي. طبّق صلاحيات حسب الدور وسجلات تدقيق وسياسات احتفاظ وحذف وموافقة بشرية للعمليات التي تغيّر سجلات مالية أو طبية أو تشغيلية.",
+          },
+          {
+            en: "The goal is to make data handling visible and controllable, not to rely only on a model's response policy.",
+            ar: "الهدف هو جعل التعامل مع البيانات واضحًا وقابلًا للتحكم، لا الاعتماد فقط على سياسة الإجابة الخاصة بالنموذج.",
+          },
+        ],
+      },
+      {
+        heading: {
+          en: "7. Review the system on a regular cadence",
+          ar: "7. راجع النظام بانتظام",
+        },
+        paragraphs: [
+          {
+            en: "AI models, prices, usage patterns, and business requirements change. Review cost per feature, routing rules, quality trends, security risks, and opportunities to simplify or replace a workflow.",
+            ar: "تتغير نماذج الذكاء الاصطناعي والأسعار وأنماط الاستخدام ومتطلبات العمل. راجع التكلفة لكل ميزة وقواعد التوجيه وجودة النتائج والمخاطر وفرص تبسيط أو استبدال المسار.",
+          },
+          {
+            en: "A monthly review is a practical starting point for most teams. High-volume systems may need dashboards and alerts that show unusual usage or quality degradation sooner.",
+            ar: "المراجعة الشهرية نقطة بداية عملية لمعظم الفرق. أما الأنظمة ذات الحجم العالي فقد تحتاج لوحات تنبيه تظهر الاستخدام غير المعتاد أو تراجع الجودة بشكل أسرع.",
+          },
+        ],
+      },
+      {
+        heading: {
+          en: "A practical 30-day implementation sequence",
+          ar: "خطة تنفيذ عملية خلال 30 يومًا",
+        },
+        paragraphs: [
+          {
+            en: "In the first week, inventory AI workflows and collect baseline usage. In the second week, add budgets, quotas, permissions, and quality metrics. In the third week, introduce caching, model routing, and request simplification. In the fourth week, review cost, quality, risk, and ownership.",
+            ar: "في الأسبوع الأول احصر مهام AI وجمع بيانات الاستخدام الأساسية. في الأسبوع الثاني أضف الميزانيات والحصص والصلاحيات ومقاييس الجودة. في الأسبوع الثالث طبّق التخزين المؤقت وتوجيه النماذج وتبسيط الطلبات. في الأسبوع الرابع راجع التكلفة والجودة والمخاطر والمسؤوليات.",
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: {
+          en: "What is AI FinOps?",
+          ar: "ما هو AI FinOps؟",
+        },
+        answer: {
+          en: "AI FinOps is a framework for managing AI cost, usage, quality, security, and governance inside operational software.",
+          ar: "AI FinOps هو إطار لإدارة تكلفة الذكاء الاصطناعي واستخدامه وجودته وأمانه وحوكمته داخل البرمجيات التشغيلية.",
+        },
+      },
+      {
+        question: {
+          en: "Do small businesses need AI FinOps?",
+          ar: "هل تحتاج الشركات الصغيرة إلى AI FinOps؟",
+        },
+        answer: {
+          en: "If AI is used inside a customer-facing or operational workflow, a simple inventory and usage limit is preferable to waiting until costs become unpredictable.",
+          ar: "إذا كان AI يستخدم داخل عملية تتعامل مع العملاء أو تشغيل الشركة، فالبدء بحصر بسيط وحدود للاستخدام أفضل من الانتظار حتى تصبح التكلفة غير متوقعة.",
+        },
+      },
+      {
+        question: {
+          en: "What should a business do first?",
+          ar: "ما أول خطوة ينبغي للشركة اتخاذها؟",
+        },
+        answer: {
+          en: "Inventory every AI workflow, identify the model and data used by each one, and measure cost and quality per request.",
+          ar: "احصر كل مسار يستخدم AI، وحدد النموذج والبيانات المستخدمة في كل مسار، ثم قِس التكلفة والجودة لكل طلب.",
+        },
+      },
+    ],
+  },
 ];

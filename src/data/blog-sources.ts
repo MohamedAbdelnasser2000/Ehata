@@ -1,6 +1,36 @@
 import type { BlogSource } from "@/data/blog";
 
 export const BLOG_SOURCE_MAP: Record<string, BlogSource[]> = {
+  "ai-finops-business-software-cost-control": [
+    {
+      label: {
+        en: "Microsoft — What AI at work really costs",
+        ar: "Microsoft — ما الذي تكلفه أدوات AI داخل العمل؟",
+      },
+      url: "https://www.microsoft.com/en-us/copilot/blog/2026/11/16/what-ai-at-work-really-costs/",
+    },
+    {
+      label: {
+        en: "Microsoft — Every business needs AI FinOps",
+        ar: "Microsoft — لماذا تحتاج كل شركة إلى AI FinOps؟",
+      },
+      url: "https://www.linkedin.com/pulse/every-business-needs-ai-finops-heres-what-look-jared-spataro-i5unc/",
+    },
+    {
+      label: {
+        en: "NIST — AI Risk Management Framework",
+        ar: "NIST — إطار إدارة مخاطر الذكاء الاصطناعي",
+      },
+      url: "https://www.nist.gov/itl/ai-risk-management-framework",
+    },
+    {
+      label: {
+        en: "NIST — Draft Super Intelligence Risk Management Framework 2.0",
+        ar: "NIST — مسودة إطار إدارة مخاطر الذكاء الفائق 2.0",
+      },
+      url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf",
+    },
+  ],
   "choosing-erp-for-your-business": [
     {
       label: {
