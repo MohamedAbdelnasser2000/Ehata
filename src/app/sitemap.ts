@@ -91,6 +91,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       languages: {
         en: `${SITE_URL}${getProjectPath(project.id, "en")}`,
         ar: `${SITE_URL}${getProjectPath(project.id, "ar")}`,
+        "x-default": `${SITE_URL}${getProjectPath(project.id, "en")}`,
       },
     },
   }));
@@ -102,6 +103,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       languages: {
         en: `${SITE_URL}${getServicePath(service.id, "en")}`,
         ar: `${SITE_URL}${getServicePath(service.id, "ar")}`,
+        "x-default": `${SITE_URL}${getServicePath(service.id, "en")}`,
       },
     },
   }));
@@ -110,6 +112,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${SITE_URL}/blog/${post.slug}/`,
     changeFrequency: "monthly" as const,
     priority: 0.7,
+    lastModified: new Date(post.updatedAt ?? post.publishedAt),
     alternates: {
       languages: {
         en: `${SITE_URL}/blog/${post.slug}/`,

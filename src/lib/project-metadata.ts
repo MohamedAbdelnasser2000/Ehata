@@ -3,6 +3,11 @@ import type { Locale } from "@/lib/i18n";
 import type { Project } from "@/data/types";
 import { getProjectPath } from "@/lib/project-routes";
 import { SITE_URL } from "@/lib/site-url";
+import {
+  createSeoDescription,
+  createSeoTitle,
+  createTwitterMetadata,
+} from "@/lib/seo";
 
 const CATEGORY_LABELS = {
   "web-apps": { en: "Web application", ar: "تطبيق ويب" },
@@ -22,14 +27,16 @@ export function createProjectMetadata(
   const arabicPath = getProjectPath(project.id, "ar");
   const title = project.title[locale];
   const description = project.summary[locale];
-  const pageTitle =
+  const pageTitle = createSeoTitle(
     locale === "ar"
       ? `${title} | دراسة حالة EHATA`
-      : `${title} | EHATA Case Study`;
+      : `${title} | EHATA Case Study`,
+  );
+  const seoDescription = createSeoDescription(description, locale);
 
   return {
     title: { absolute: pageTitle },
-    description,
+    description: seoDescription,
     keywords: [
       title,
       CATEGORY_LABELS[project.category][locale],
@@ -50,7 +57,7 @@ export function createProjectMetadata(
     openGraph: {
       type: "website",
       title: pageTitle,
-      description,
+      description: seoDescription,
       ...(SITE_URL ? { url: path } : {}),
       locale: locale === "ar" ? "ar_EG" : "en_US",
       alternateLocale: locale === "ar" ? "en_US" : "ar_EG",
@@ -68,12 +75,11 @@ export function createProjectMetadata(
           }
         : {}),
     },
-    twitter: {
-      card: "summary_large_image",
-      title: pageTitle,
-      description,
-      ...(SITE_URL ? { images: [`${SITE_URL}${project.coverImage}`] } : {}),
-    },
+    twitter: createTwitterMetadata(
+      pageTitle,
+      seoDescription,
+      `${SITE_URL}${project.coverImage}`,
+    ),
     robots: {
       index: true,
       follow: true,

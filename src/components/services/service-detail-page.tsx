@@ -13,6 +13,7 @@ import { getServiceDetail } from "@/data/service-details";
 import { getServicePath, getContactPath } from "@/lib/service-routes";
 import { getLocalizedSitePath } from "@/lib/localized-site-path";
 import { SITE_URL } from "@/lib/site-url";
+import { createFaqSchema } from "@/lib/schema";
 import { whatsappChatHref } from "@/data/site";
 import { Icon } from "@/lib/icons";
 import { SERVICES } from "@/data/services";
@@ -156,6 +157,13 @@ export function ServiceDetailPage({
         inLanguage: locale,
         breadcrumb: breadcrumbId ? { "@id": breadcrumbId } : undefined,
       },
+      createFaqSchema({
+        id: `${canonicalUrl}#faq`,
+        questions: detail.faq.map((item) => ({
+          question: item.question[locale],
+          answer: item.answer[locale],
+        })),
+      }),
     ],
   };
   const whatsappUrl = whatsappChatHref(

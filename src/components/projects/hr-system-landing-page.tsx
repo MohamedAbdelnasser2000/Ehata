@@ -17,7 +17,8 @@ import {
 import { whatsappChatHref } from "@/data/site";
 import type { Project } from "@/data/types";
 import type { Locale } from "@/lib/i18n";
-import { getProjectsPath } from "@/lib/project-routes";
+import { getProjectPath, getProjectsPath } from "@/lib/project-routes";
+import { StaticPageSchema } from "@/components/ui/static-page-schema";
 
 const icons: LucideIcon[] = [
   UsersRound,
@@ -37,6 +38,7 @@ export function HrSystemLandingPage({
   locale: Locale;
 }) {
   const isArabic = locale === "ar";
+  const path = getProjectPath("hr-system", locale);
   const features = project.caseStudy.features.map((feature) => ({
     title: feature.title[locale],
     description: feature.description[locale],
@@ -223,7 +225,14 @@ export function HrSystemLandingPage({
   ];
 
   return (
-    <article className="mx-auto w-full max-w-7xl px-5 pb-20 pt-8 md:px-8 md:pt-12">
+    <>
+      <StaticPageSchema
+        path={path}
+        name={project.title[locale]}
+        description={project.summary[locale]}
+        locale={locale}
+      />
+      <article className="mx-auto w-full max-w-7xl px-5 pb-20 pt-8 md:px-8 md:pt-12">
       <div className="mb-6 flex items-center justify-between">
         <Link href={getProjectsPath(locale)} className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted hover:text-blue">
           {isArabic ? <ArrowUpRight className="h-4 w-4" /> : <ArrowLeft className="h-4 w-4" />}
@@ -362,6 +371,7 @@ export function HrSystemLandingPage({
         <div><h2 className="text-2xl font-extrabold">{copy.contactTitle}</h2><p className="mt-3 max-w-2xl text-sm leading-7 text-muted">{copy.contactText}</p></div>
         <a href={contactUrl} target="_blank" rel="noopener noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-blue px-5 py-3 text-sm font-bold text-white">{copy.contactAction}<ArrowUpLeft className="h-4 w-4" /></a>
       </section>
-    </article>
+      </article>
+    </>
   );
 }

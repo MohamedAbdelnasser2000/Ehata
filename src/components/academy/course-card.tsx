@@ -12,6 +12,7 @@ import { whatsappChatHref } from "@/data/site";
 import { Icon } from "@/lib/icons";
 import type { Course, CourseLevel } from "@/data/types";
 import { cn } from "@/lib/utils";
+import { getLocalizedSitePath } from "@/lib/localized-site-path";
 
 export const LEVEL_TONE: Record<CourseLevel, string> = {
   beginner: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400",
@@ -20,7 +21,7 @@ export const LEVEL_TONE: Record<CourseLevel, string> = {
 };
 
 export function CourseCard({ course }: { course: Course }) {
-  const { t, tr } = useLocale();
+  const { t, tr, locale } = useLocale();
   const whatsappMessage = t.coursePage.whatsappMessage.replace(
     "{course}",
     tr(course.title),
@@ -85,7 +86,7 @@ export function CourseCard({ course }: { course: Course }) {
           </div>
 
           <Link
-            href={`/academy/${course.slug}`}
+            href={getLocalizedSitePath(`/academy/${course.slug}/`, locale)}
             className="group/link inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-blue transition-colors hover:text-sky"
           >
             {t.courses.enroll}

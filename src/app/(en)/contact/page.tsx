@@ -1,30 +1,30 @@
-import type { Metadata } from "next";
 import { ContactHead, ContactMain } from "@/components/sections/contact-sections";
 import { FaqSection } from "@/components/sections/services-sections";
+import { StaticPageSchema } from "@/components/ui/static-page-schema";
+import { createStaticPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "Contact EHATA — Free Project Scoping Session" },
+export const metadata = createStaticPageMetadata({
+  title: "Contact EHATA — Free Project Scoping Session",
   description:
     "Contact EHATA – Digital Solutions for software projects, SaaS builds, ERP systems or programming courses. We reply within one business day.",
-  alternates: {
-    canonical: "/contact/",
-    languages: {
-      en: "/contact/",
-      ar: "/ar/contact/",
-      "x-default": "/contact/",
-    },
-  },
-  openGraph: {
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "EHATA – Digital Solutions" }],
-    title: "Contact EHATA — Free Project Scoping Session",
-    description: "Start a conversation about your product or training goals.",
-    url: "/contact",
-  },
-};
+  path: "/contact/",
+  enPath: "/contact/",
+  arPath: "/ar/contact/",
+  locale: "en",
+  ogTitle: "Contact EHATA — Free Project Scoping Session",
+  ogDescription: "Start a conversation about your product or training goals.",
+});
 
 export default function ContactPage() {
   return (
     <>
+      <StaticPageSchema
+        path="/contact/"
+        name="Contact EHATA — Free Project Scoping Session"
+        description="Contact EHATA for software projects, SaaS builds, ERP systems or training."
+        locale="en"
+        type="ContactPage"
+      />
       <ContactHead />
       <ContactMain />
       <FaqSection />

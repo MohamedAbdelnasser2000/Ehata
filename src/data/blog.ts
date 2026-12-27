@@ -1,6 +1,7 @@
 import type { LocalizedText } from "@/lib/i18n";
 import { ADDITIONAL_BLOG_POSTS } from "@/data/blog-additional";
 import { NEXT_TOPIC_BLOG_POSTS } from "@/data/blog-next-topics";
+import { BLOG_SOURCE_MAP } from "@/data/blog-sources";
 
 export interface BlogSection {
   heading: LocalizedText;
@@ -28,6 +29,7 @@ export interface BlogPost {
   title: LocalizedText;
   excerpt: LocalizedText;
   publishedAt: string;
+  updatedAt?: string;
   readingMinutes: number;
   serviceId: string;
   sections: BlogSection[];
@@ -452,7 +454,14 @@ export const BLOG_POSTS: BlogPost[] = [
   ...FOUNDATIONAL_BLOG_POSTS,
   ...ADDITIONAL_BLOG_POSTS,
   ...NEXT_TOPIC_BLOG_POSTS,
-];
+].map((post) => ({
+  ...post,
+  updatedAt: post.updatedAt ?? "2026-12-27",
+  sources:
+    post.sources && post.sources.length > 0
+      ? post.sources
+      : (BLOG_SOURCE_MAP[post.slug] ?? []),
+}));
 
 export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((post) => post.slug === slug);

@@ -1,27 +1,31 @@
-import type { Metadata } from "next";
 import { BlogIndex } from "@/components/blog/blog-index";
+import { StaticPageSchema } from "@/components/ui/static-page-schema";
+import { createStaticPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Blog",
+export const metadata = createStaticPageMetadata({
+  title: "EHATA Blog | Digital Business Guides",
   description:
     "Practical guides from EHATA on ERP selection, warehouse and delivery operations, and planning Flutter mobile applications.",
-  alternates: {
-    canonical: "/blog/",
-    languages: {
-      en: "/blog/",
-      ar: "/ar/blog/",
-      "x-default": "/blog/",
-    },
-  },
-  openGraph: {
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "EHATA – Digital Solutions" }],
-    title: "EHATA Blog | Digital Business Guides",
-    description:
-      "Practical guides for teams planning business systems, logistics workflows, and mobile products.",
-    url: "/blog/",
-  },
-};
+  path: "/blog/",
+  enPath: "/blog/",
+  arPath: "/ar/blog/",
+  locale: "en",
+  ogTitle: "EHATA Blog | Digital Business Guides",
+  ogDescription:
+    "Practical guides for teams planning business systems, logistics workflows, and mobile products.",
+});
 
 export default function BlogPage() {
-  return <BlogIndex locale="en" />;
+  return (
+    <>
+      <StaticPageSchema
+        path="/blog/"
+        name="EHATA Blog | Digital Business Guides"
+        description="Practical guides for business systems, logistics workflows and mobile products."
+        locale="en"
+        type="CollectionPage"
+      />
+      <BlogIndex locale="en" />
+    </>
+  );
 }

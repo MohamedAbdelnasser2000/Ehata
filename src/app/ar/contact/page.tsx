@@ -1,30 +1,30 @@
-import type { Metadata } from "next";
 import { ContactHead, ContactMain } from "@/components/sections/contact-sections";
 import { FaqSection } from "@/components/sections/services-sections";
+import { StaticPageSchema } from "@/components/ui/static-page-schema";
+import { createStaticPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "تواصل مع EHATA — احجز جلسة تحديد نطاق مجانية" },
+export const metadata = createStaticPageMetadata({
+  title: "تواصل مع EHATA — احجز جلسة تحديد نطاق مجانية",
   description:
     "تواصل مع EHATA لمناقشة تطوير البرمجيات أو تطبيقات الويب وERP أو التدريب والاستشارات التقنية.",
-  alternates: {
-    canonical: "/ar/contact/",
-    languages: {
-      en: "/contact/",
-      ar: "/ar/contact/",
-      "x-default": "/contact/",
-    },
-  },
-  openGraph: {
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "EHATA – Digital Solutions" }],
-    title: "تواصل مع EHATA — احجز جلسة تحديد نطاق مجانية",
-    description: "أخبرنا عن احتياجك وسنناقش معك الخطوة المناسبة.",
-    locale: "ar_EG",
-  },
-};
+  path: "/ar/contact/",
+  enPath: "/contact/",
+  arPath: "/ar/contact/",
+  locale: "ar",
+  ogTitle: "تواصل مع EHATA — احجز جلسة تحديد نطاق مجانية",
+  ogDescription: "أخبرنا عن احتياجك وسنناقش معك الخطوة المناسبة.",
+});
 
 export default function ArabicContactPage() {
   return (
     <>
+      <StaticPageSchema
+        path="/ar/contact/"
+        name="تواصل مع EHATA — احجز جلسة تحديد نطاق مجانية"
+        description="تواصل مع EHATA لمناقشة البرمجيات وSaaS وERP والتدريب."
+        locale="ar"
+        type="ContactPage"
+      />
       <ContactHead />
       <ContactMain />
       <FaqSection />

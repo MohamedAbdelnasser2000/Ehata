@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { organizationSchema } from "@/data/organization-schema";
 import { HeroSection } from "@/components/sections/hero-section";
 import { ProcessStepsSection } from "@/components/sections/process-steps-section";
@@ -9,28 +8,21 @@ import { CoursesHighlightSection } from "@/components/sections/courses-highlight
 import { TechMarqueeSection } from "@/components/sections/tech-marquee-section";
 import { TestimonialsSection } from "@/components/sections/testimonials-section";
 import { CtaBanner } from "@/components/sections/cta-banner";
+import { StaticPageSchema } from "@/components/ui/static-page-schema";
+import { createStaticPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "برمجيات أعمال وأنظمة تشغيل مخصصة في مصر — EHATA" },
+export const metadata = createStaticPageMetadata({
+  title: "برمجيات أعمال وأنظمة تشغيل مخصصة في مصر — EHATA",
   description:
     "تبني إحاطة برمجيات تشغيلية مخصصة للشركات المصرية: منصات توصيل، أنظمة ERP، إدارة عيادات وصيدليات، وتدريب احترافي للمطورين.",
-  alternates: {
-    canonical: "/ar/",
-    languages: {
-      en: "/",
-      ar: "/ar/",
-      "x-default": "/",
-    },
-  },
-  openGraph: {
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "EHATA – Digital Solutions" }],
-    title: "برمجيات أعمال وأنظمة تشغيل مخصصة في مصر — EHATA",
-    description:
-      "تبني إحاطة برمجيات تشغيلية مخصصة للشركات المصرية: منصات توصيل، أنظمة ERP، إدارة عيادات وصيدليات، وتدريب احترافي للمطورين.",
-    url: "/ar/",
-    locale: "ar_EG",
-  },
-};
+  path: "/ar/",
+  enPath: "/",
+  arPath: "/ar/",
+  locale: "ar",
+  ogTitle: "برمجيات أعمال وأنظمة تشغيل مخصصة في مصر — EHATA",
+  ogDescription:
+    "تبني إحاطة برمجيات تشغيلية مخصصة للشركات المصرية: منصات توصيل، أنظمة ERP، إدارة عيادات وصيدليات، وتدريب احترافي للمطورين.",
+});
 
 export default function ArabicHomePage() {
   return (
@@ -40,6 +32,12 @@ export default function ArabicHomePage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
         }}
+      />
+      <StaticPageSchema
+        path="/ar/"
+        name="برمجيات أعمال وأنظمة تشغيل مخصصة في مصر — EHATA"
+        description="برمجيات تشغيلية مخصصة للشركات المصرية."
+        locale="ar"
       />
       <HeroSection />
       <ProcessStepsSection />

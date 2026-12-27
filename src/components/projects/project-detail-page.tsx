@@ -8,6 +8,7 @@ import { getProjectClientGuide } from "@/data/project-client-guides";
 import { getProjectPath, getProjectsPath } from "@/lib/project-routes";
 import { getLocalizedSitePath } from "@/lib/localized-site-path";
 import { SITE_URL } from "@/lib/site-url";
+import { createFaqSchema } from "@/lib/schema";
 import { whatsappChatHref } from "@/data/site";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { AuroraBackground } from "@/components/ui/aurora-background";
@@ -165,6 +166,32 @@ export function ProjectDetailPage({
         inLanguage: locale,
         breadcrumb: breadcrumbId ? { "@id": breadcrumbId } : breadcrumb,
       },
+      createFaqSchema({
+        id: `${canonicalUrl}#faq`,
+        questions: [
+          {
+            question: copy.questionProblem.replace("{name}", title),
+            answer: problem,
+          },
+          {
+            question: copy.questionAudience.replace("{name}", title),
+            answer: clientGuide.audiences.join(locale === "ar" ? "، " : ", "),
+          },
+          {
+            question: copy.questionFeatures.replace("{name}", title),
+            answer: features
+              .map(
+                (feature) =>
+                  `${feature.title}: ${feature.description}`,
+              )
+              .join(locale === "ar" ? "؛ " : "; "),
+          },
+          {
+            question: copy.questionFit,
+            answer: copy.answerFit,
+          },
+        ],
+      }),
     ],
   };
   const whatsappMessage = copy.whatsappMessage.replace("{name}", title);

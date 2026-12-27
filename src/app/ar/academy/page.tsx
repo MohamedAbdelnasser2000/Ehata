@@ -1,28 +1,31 @@
-import type { Metadata } from "next";
 import { AcademyIndexSection } from "@/components/academy/academy-index";
+import { StaticPageSchema } from "@/components/ui/static-page-schema";
+import { createStaticPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "دورات برمجة احترافية بالقاهرة — أكاديمية EHATA" },
+export const metadata = createStaticPageMetadata({
+  title: "دورات برمجة احترافية بالقاهرة — أكاديمية EHATA",
   description:
     "مسارات تدريبية عملية في تطوير البرمجيات و.NET وPHP وتطبيقات الهواتف والذكاء الاصطناعي، بإشراف مهندسين وممارسين.",
-  alternates: {
-    canonical: "/ar/academy/",
-    languages: {
-      en: "/academy/",
-      ar: "/ar/academy/",
-      "x-default": "/academy/",
-    },
-  },
-  openGraph: {
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "EHATA – Digital Solutions" }],
-    title: "دورات برمجة احترافية بالقاهرة — أكاديمية EHATA",
-    description:
-      "اختر مسارًا تدريبيًا عمليًا في تطوير البرمجيات وابنِ مشاريع تساعدك على تطبيق ما تتعلمه.",
-    url: "/ar/academy/",
-    locale: "ar_EG",
-  },
-};
+  path: "/ar/academy/",
+  enPath: "/academy/",
+  arPath: "/ar/academy/",
+  locale: "ar",
+  ogTitle: "دورات برمجة احترافية بالقاهرة — أكاديمية EHATA",
+  ogDescription:
+    "اختر مسارًا تدريبيًا عمليًا في تطوير البرمجيات وابنِ مشاريع تساعدك على تطبيق ما تتعلمه.",
+});
 
 export default function ArabicAcademyPage() {
-  return <AcademyIndexSection />;
+  return (
+    <>
+      <StaticPageSchema
+        path="/ar/academy/"
+        name="دورات برمجة احترافية بالقاهرة — أكاديمية EHATA"
+        description="مسارات برمجية عملية بإشراف مهندسين وممارسين."
+        locale="ar"
+        type="CollectionPage"
+      />
+      <AcademyIndexSection />
+    </>
+  );
 }

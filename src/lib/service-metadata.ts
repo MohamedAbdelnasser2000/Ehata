@@ -3,21 +3,28 @@ import type { Locale } from "@/lib/i18n";
 import type { Service } from "@/data/types";
 import { getServicePath } from "@/lib/service-routes";
 import { SITE_URL } from "@/lib/site-url";
+import {
+  createSeoDescription,
+  createSeoTitle,
+  createTwitterMetadata,
+} from "@/lib/seo";
 
 export function createServiceMetadata(
   service: Service,
   locale: Locale,
 ): Metadata {
   const path = getServicePath(service.id, locale);
-  const pageTitle =
+  const pageTitle = createSeoTitle(
     locale === "ar"
       ? `${service.title.ar} | خدمات EHATA`
-      : `${service.title.en} | EHATA Services`;
+      : `${service.title.en} | EHATA Services`,
+  );
   const description = service.description[locale];
+  const seoDescription = createSeoDescription(description, locale);
 
   return {
     title: { absolute: pageTitle },
-    description,
+    description: seoDescription,
     ...(SITE_URL
       ? {
           alternates: {
@@ -33,7 +40,7 @@ export function createServiceMetadata(
     openGraph: {
       type: "website",
       title: pageTitle,
-      description,
+      description: seoDescription,
       ...(SITE_URL ? { url: path } : {}),
       locale: locale === "ar" ? "ar_EG" : "en_US",
       alternateLocale: locale === "ar" ? "en_US" : "ar_EG",
@@ -46,6 +53,7 @@ export function createServiceMetadata(
         },
       ],
     },
+    twitter: createTwitterMetadata(pageTitle, seoDescription),
     robots: { index: true, follow: true },
   };
 }

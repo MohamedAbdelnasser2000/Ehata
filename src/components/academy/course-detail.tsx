@@ -17,15 +17,21 @@ import { CourseFaq } from "@/components/academy/course-faq";
 import { CourseHero } from "@/components/academy/course-hero";
 import { CourseSidebar } from "@/components/academy/course-sidebar";
 import { EnrollButton } from "@/components/academy/enroll-button";
+import { JsonLd } from "@/components/ui/json-ld";
 import { useLocale } from "@/components/providers/locale-provider";
 import { Kicker, Reveal } from "@/components/ui/reveal";
 import type { Course } from "@/data/types";
+import { createCourseSchema } from "@/lib/schema";
+import { getLocalizedSitePath } from "@/lib/localized-site-path";
 
 export function CourseDetail({ course }: { course: Course }) {
-  const { t, tr } = useLocale();
+  const { t, tr, locale } = useLocale();
+  const path = getLocalizedSitePath(`/academy/${course.slug}/`, locale);
 
   return (
-    <div className="pb-28 lg:pb-0">
+    <>
+      <JsonLd data={createCourseSchema({ course, locale, path })} />
+      <div className="pb-28 lg:pb-0">
       <CourseHero course={course} />
 
       <div className="mx-auto w-full max-w-7xl px-5 py-14 md:px-8 md:py-20">
@@ -201,6 +207,7 @@ export function CourseDetail({ course }: { course: Course }) {
           </div>
         </Reveal>
       </div>
-    </div>
+      </div>
+    </>
   );
 }

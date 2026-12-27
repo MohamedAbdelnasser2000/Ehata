@@ -1,27 +1,30 @@
-import type { Metadata } from "next";
 import { PrivacyPolicy } from "@/components/sections/privacy-policy";
+import { StaticPageSchema } from "@/components/ui/static-page-schema";
+import { createStaticPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "Privacy Notice | EHATA" },
+export const metadata = createStaticPageMetadata({
+  title: "Privacy Notice & Data Handling | EHATA",
   description:
     "Learn how EHATA – Digital Solutions handles contact requests and browser preferences on this website.",
-  alternates: {
-    canonical: "/privacy/",
-    languages: {
-      en: "/privacy/",
-      ar: "/ar/privacy/",
-      "x-default": "/privacy/",
-    },
-  },
-  openGraph: {
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "EHATA – Digital Solutions" }],
-    title: "Privacy Notice | EHATA",
-    description:
-      "How EHATA handles contact requests and browser preferences on this website.",
-    url: "/privacy/",
-  },
-};
+  path: "/privacy/",
+  enPath: "/privacy/",
+  arPath: "/ar/privacy/",
+  locale: "en",
+  ogTitle: "Privacy Notice & Data Handling | EHATA",
+  ogDescription:
+    "How EHATA handles contact requests and browser preferences on this website.",
+});
 
 export default function PrivacyPage() {
-  return <PrivacyPolicy locale="en" />;
+  return (
+    <>
+      <StaticPageSchema
+        path="/privacy/"
+        name="Privacy Notice & Data Handling | EHATA"
+        description="How EHATA handles contact requests and browser preferences."
+        locale="en"
+      />
+      <PrivacyPolicy locale="en" />
+    </>
+  );
 }

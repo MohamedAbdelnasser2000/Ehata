@@ -7,6 +7,7 @@
  */
 import { ArrowUpRight, Check, Plus, Sparkles } from "lucide-react";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { useLocale } from "@/components/providers/locale-provider";
 import { Icon } from "@/lib/icons";
 import { Kicker, Reveal, SplitHeading } from "@/components/ui/reveal";
@@ -21,6 +22,9 @@ import { getContactPath, getServicePath } from "@/lib/service-routes";
 import { FAQS, PRICING } from "@/data/pricing-faq";
 import { cn } from "@/lib/utils";
 import { getLocalizedSitePath } from "@/lib/localized-site-path";
+import { SITE_URL } from "@/lib/site-url";
+import { createFaqSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/ui/json-ld";
 
 const SERVICE_VERTICALS = [
   { en: "Delivery & Logistics", ar: "الشحن واللوجستيات" },
@@ -236,11 +240,22 @@ export function PricingSection() {
 }
 
 export function FaqSection() {
-  const { t, tr } = useLocale();
+  const { t, tr, locale } = useLocale();
+  const pathname = usePathname();
   const [open, setOpen] = useState<string>("0");
+  const path = getLocalizedSitePath(pathname, locale);
+  const schema = createFaqSchema({
+    id: `${SITE_URL}${path}#faq`,
+    questions: FAQS.map((item) => ({
+      question: tr(item.q),
+      answer: tr(item.a),
+    })),
+  });
 
   return (
-    <Section id="faq">
+    <>
+      <JsonLd data={schema} />
+      <Section id="faq">
       <SectionHeading
         kicker={<Kicker>{t.servicesPage.faqKicker}</Kicker>}
         title={
@@ -264,6 +279,7 @@ export function FaqSection() {
           ))}
         </AccordionRoot>
       </div>
-    </Section>
+      </Section>
+    </>
   );
 }

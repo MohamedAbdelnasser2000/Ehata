@@ -1,32 +1,31 @@
-import type { Metadata } from "next";
 import { ProjectsExplorer } from "@/components/sections/projects-explorer";
 import { CtaBanner } from "@/components/sections/cta-banner";
+import { StaticPageSchema } from "@/components/ui/static-page-schema";
+import { createStaticPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "معرض المشاريع والأنظمة المنفذة — EHATA" },
+export const metadata = createStaticPageMetadata({
+  title: "معرض المشاريع والأنظمة المنفذة — EHATA",
   description:
     "استعرض نماذج ودراسات مشاريع إحاطة في تطبيقات الويب ومنصات SaaS والأنظمة الإدارية والتدريبية.",
-  alternates: {
-    canonical: "/ar/projects/",
-    languages: {
-      en: "/projects/",
-      ar: "/ar/projects/",
-      "x-default": "/projects/",
-    },
-  },
-  openGraph: {
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "EHATA – Digital Solutions" }],
-    title: "معرض المشاريع والأنظمة المنفذة — EHATA",
-    description:
-      "استعرض نماذج ودراسات المشاريع، مع توضيح نطاق كل مشروع وتقنياته.",
-    url: "/ar/projects/",
-    locale: "ar_EG",
-  },
-};
+  path: "/ar/projects/",
+  enPath: "/projects/",
+  arPath: "/ar/projects/",
+  locale: "ar",
+  ogTitle: "معرض المشاريع والأنظمة المنفذة — EHATA",
+  ogDescription:
+    "استعرض نماذج ودراسات المشاريع، مع توضيح نطاق كل مشروع وتقنياته.",
+});
 
 export default function ArabicProjectsPage() {
   return (
     <>
+      <StaticPageSchema
+        path="/ar/projects/"
+        name="معرض المشاريع والأنظمة المنفذة — EHATA"
+        description="دراسات مشاريع إحاطة في الويب وSaaS والأنظمة الإدارية والتدريبية."
+        locale="ar"
+        type="CollectionPage"
+      />
       <ProjectsExplorer />
       <CtaBanner />
     </>

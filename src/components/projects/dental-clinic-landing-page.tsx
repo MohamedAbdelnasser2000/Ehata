@@ -27,7 +27,11 @@ import { whatsappChatHref } from "@/data/site";
 import type { Project } from "@/data/types";
 import type { Locale } from "@/lib/i18n";
 import { getLocalizedSitePath } from "@/lib/localized-site-path";
-import { getProjectsPath } from "@/lib/project-routes";
+import { getProjectPath, getProjectsPath } from "@/lib/project-routes";
+import { SITE_URL } from "@/lib/site-url";
+import { createFaqSchema } from "@/lib/schema";
+import { JsonLd } from "@/components/ui/json-ld";
+import { StaticPageSchema } from "@/components/ui/static-page-schema";
 
 const FEATURE_ICONS: LucideIcon[] = [
   Activity,
@@ -47,6 +51,7 @@ export function DentalClinicLandingPage({
   locale: Locale;
 }) {
   const isArabic = locale === "ar";
+  const path = getProjectPath("dental-clinic", locale);
   const guide = getProjectClientGuide(project.id, locale);
   const features = project.caseStudy.features.map((feature) => ({
     title: feature.title[locale],
@@ -459,8 +464,24 @@ export function DentalClinicLandingPage({
         otherAction: "Contact page",
       };
 
+  const faqSchema = createFaqSchema({
+    id: `${SITE_URL}${path}#faq`,
+    questions: copy.faq.map((item) => ({
+      question: item.question,
+      answer: item.answer,
+    })),
+  });
+
   return (
-    <article className="mx-auto w-full max-w-7xl px-5 pb-20 pt-8 md:px-8 md:pt-12">
+    <>
+      <StaticPageSchema
+        path={path}
+        name={project.title[locale]}
+        description={project.summary[locale]}
+        locale={locale}
+      />
+      <JsonLd data={faqSchema} />
+      <article className="mx-auto w-full max-w-7xl px-5 pb-20 pt-8 md:px-8 md:pt-12">
       <div className="mb-6 flex items-center justify-between gap-4">
         <Link
           href={getProjectsPath(locale)}
@@ -963,6 +984,7 @@ export function DentalClinicLandingPage({
           </div>
         </div>
       </section>
-    </article>
+      </article>
+    </>
   );
 }

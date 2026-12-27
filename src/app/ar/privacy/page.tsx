@@ -1,27 +1,29 @@
-import type { Metadata } from "next";
 import { PrivacyPolicy } from "@/components/sections/privacy-policy";
+import { StaticPageSchema } from "@/components/ui/static-page-schema";
+import { createStaticPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: { absolute: "إشعار الخصوصية | EHATA" },
+export const metadata = createStaticPageMetadata({
+  title: "إشعار الخصوصية وإدارة البيانات | EHATA",
   description:
     "تعرف على كيفية تعامل EHATA مع طلبات التواصل وتفضيلات المتصفح في هذا الموقع.",
-  alternates: {
-    canonical: "/ar/privacy/",
-    languages: {
-      en: "/privacy/",
-      ar: "/ar/privacy/",
-      "x-default": "/privacy/",
-    },
-  },
-  openGraph: {
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "EHATA – Digital Solutions" }],
-    title: "إشعار الخصوصية | EHATA",
-    description: "كيفية التعامل مع طلبات التواصل وتفضيلات المتصفح في الموقع.",
-    locale: "ar_EG",
-    url: "/ar/privacy/",
-  },
-};
+  path: "/ar/privacy/",
+  enPath: "/privacy/",
+  arPath: "/ar/privacy/",
+  locale: "ar",
+  ogTitle: "إشعار الخصوصية وإدارة البيانات | EHATA",
+  ogDescription: "كيفية التعامل مع طلبات التواصل وتفضيلات المتصفح في الموقع.",
+});
 
 export default function ArabicPrivacyPage() {
-  return <PrivacyPolicy locale="ar" />;
+  return (
+    <>
+      <StaticPageSchema
+        path="/ar/privacy/"
+        name="إشعار الخصوصية وإدارة البيانات | EHATA"
+        description="كيف تتعامل إحاطة مع طلبات التواصل وتفضيلات المتصفح."
+        locale="ar"
+      />
+      <PrivacyPolicy locale="ar" />
+    </>
+  );
 }

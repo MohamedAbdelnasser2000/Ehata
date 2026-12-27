@@ -21,6 +21,7 @@ const COPY = {
     home: "Home",
     blog: "Blog",
     published: "Published",
+    updated: "Updated",
     readingTime: "{minutes} min read",
     author: "EHATA Editorial Team",
     relatedService: "Explore the related service",
@@ -39,6 +40,7 @@ const COPY = {
     home: "الرئيسية",
     blog: "المدونة",
     published: "تاريخ النشر",
+    updated: "تاريخ التحديث",
     readingTime: "قراءة خلال {minutes} دقائق",
     author: "فريق تحرير EHATA",
     relatedService: "استكشف الخدمة المرتبطة",
@@ -76,6 +78,7 @@ export function BlogArticlePage({
   const copy = COPY[locale];
   const path = getBlogPostPath(post.slug, locale);
   const canonicalUrl = `${SITE_URL}${path}`;
+  const updatedAt = post.updatedAt ?? post.publishedAt;
   const blogPath = getBlogIndexPath(locale);
   const service = SERVICES.find((item) => item.id === post.serviceId);
   const servicePath = getServicePath(post.serviceId, locale);
@@ -118,19 +121,11 @@ export function BlogArticlePage({
         headline: post.title[locale],
         description: post.excerpt[locale],
         datePublished: post.publishedAt,
-        dateModified: post.publishedAt,
+        dateModified: updatedAt,
         inLanguage: locale,
         articleSection: post.category[locale],
-        author: {
-          "@type": "Organization",
-          name: "EHATA",
-          url: SITE_URL,
-        },
-        publisher: {
-          "@type": "Organization",
-          name: "EHATA",
-          url: SITE_URL,
-        },
+        author: { "@id": `${SITE_URL}/#organization` },
+        publisher: { "@id": `${SITE_URL}/#organization` },
         ...(post.sources?.length
           ? { citation: post.sources.map((source) => source.url) }
           : {}),
@@ -198,6 +193,9 @@ export function BlogArticlePage({
               <span className="font-medium text-foreground">{copy.author}</span>
               <time dateTime={post.publishedAt}>
                 {copy.published}: {formatDate(post.publishedAt, locale)}
+              </time>
+              <time dateTime={updatedAt}>
+                {copy.updated}: {formatDate(updatedAt, locale)}
               </time>
               <span className="inline-flex items-center gap-1.5">
                 <Clock3 className="h-4 w-4" aria-hidden="true" />
